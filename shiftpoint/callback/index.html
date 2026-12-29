@@ -18,15 +18,27 @@
 </head>
 <body>
 <main>
-  <h1>You're signed in</h1>
-  <p>Tap below to go back to ShiftPoint.</p>
+  <h1 id="title">You're signed in</h1>
+  <p id="msg">Tap below to go back to ShiftPoint.</p>
   <a id="back" href="#">Return to ShiftPoint</a>
 </main>
 <script>
-  // Hands this same address (with the sign-in code) to the ShiftPoint app. Nothing is stored or sent elsewhere.
+  // Hands this same address (with the sign-in result) to the ShiftPoint app. Nothing is stored or sent elsewhere.
   var here = location.host + location.pathname.replace(/\/$/, '') + location.search;
   document.getElementById('back').href =
     'intent://' + here + '#Intent;scheme=https;package=com.mdademo.shiftpoint;end';
+  // The identity provider reports a failed sign-in with an "error" value instead of a code.
+  var p = new URLSearchParams(location.search);
+  if (p.get('error')) {
+    document.getElementById('title').textContent = "Sign-in didn't complete";
+    document.getElementById('msg').textContent =
+      'The identity provider returned: ' + p.get('error') +
+      (p.get('error_description') ? ' (' + p.get('error_description') + ')' : '') +
+      '. Tap below to go back to ShiftPoint.';
+  } else if (!p.get('code')) {
+    document.getElementById('title').textContent = 'ShiftPoint sign-in';
+    document.getElementById('msg').textContent = 'This page finishes a ShiftPoint sign-in. Start from the app.';
+  }
 </script>
 </body>
 </html>
