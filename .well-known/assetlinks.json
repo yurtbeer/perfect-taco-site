@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.mdademo.shiftpoint",
+      "sha256_cert_fingerprints": [
+        "A6:F3:8B:19:33:4F:99:21:DF:EC:C4:C3:F8:36:56:E7:7C:A9:BF:F7:D7:6B:10:C4:0C:5B:2A:AB:1A:07:48:60"
+      ]
+    }
+  }
+]
