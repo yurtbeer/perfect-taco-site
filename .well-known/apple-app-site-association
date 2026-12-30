@@ -2,12 +2,36 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["T6K8527TV3.com.perfect-taco.shiftpoint"],
-        "components": [{ "/": "/shiftpoint/logout" }, { "/": "/shiftpoint/logout/" }]
+        "appIDs": [
+          "T6K8527TV3.com.perfect-taco.shiftpoint"
+        ],
+        "components": [
+          {
+            "/": "/shiftpoint/logout"
+          },
+          {
+            "/": "/shiftpoint/logout/"
+          }
+        ]
       },
       {
-        "appIDs": ["T6K8527TV3.com.perfect-taco.shiftpoint.sso"],
-        "components": [{ "/": "/shiftpoint-sso/logout" }, { "/": "/shiftpoint-sso/logout/" }]
+        "appIDs": [
+          "T6K8527TV3.com.perfect-taco.shiftpoint.sso"
+        ],
+        "components": [
+          {
+            "/": "/shiftpoint-sso/logout"
+          },
+          {
+            "/": "/shiftpoint-sso/logout/"
+          },
+          {
+            "/": "/shiftpoint/callback"
+          },
+          {
+            "/": "/shiftpoint/callback/"
+          }
+        ]
       }
     ]
   },

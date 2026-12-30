@@ -23,21 +23,29 @@
   <a id="back" href="#">Return to ShiftPoint</a>
 </main>
 <script>
-  // Hands this same address (with the sign-in result) to the ShiftPoint app. Nothing is stored or sent elsewhere.
-  var here = location.host + location.pathname.replace(/\/$/, '') + location.search;
-  document.getElementById('back').href =
-    'intent://' + here + '#Intent;scheme=https;package=com.mdademo.shiftpoint.sso;end';
-  // The identity provider reports a failed sign-in with an "error" value instead of a code.
+  // Hands this same address (with the sign-in result) to the ShiftPoint SSO app. Nothing is stored or sent elsewhere.
   var p = new URLSearchParams(location.search);
+  var title = document.getElementById('title'), msg = document.getElementById('msg'), back = document.getElementById('back');
+  var isAndroid = /Android/i.test(navigator.userAgent);
+  var here = location.host + location.pathname.replace(/\/$/, '') + location.search;
+  if (isAndroid) {
+    back.href = 'intent://' + here + '#Intent;scheme=https;package=com.mdademo.shiftpoint.sso;end';
+  } else {
+    // On iPhone and iPad this address opens the app directly once the app is installed and
+    // linked to this site, so reaching this page means that link isn't in place yet.
+    back.style.display = 'none';
+  }
   if (p.get('error')) {
-    document.getElementById('title').textContent = "Sign-in didn't complete";
-    document.getElementById('msg').textContent =
-      'The identity provider returned: ' + p.get('error') +
+    title.textContent = "Sign-in didn't complete";
+    msg.textContent = 'The identity provider returned: ' + p.get('error') +
       (p.get('error_description') ? ' (' + p.get('error_description') + ')' : '') +
-      '. Tap below to go back to ShiftPoint.';
+      (isAndroid ? '. Tap below to go back to ShiftPoint.' : '. Go back to ShiftPoint SSO and try again.');
   } else if (!p.get('code')) {
-    document.getElementById('title').textContent = 'ShiftPoint sign-in';
-    document.getElementById('msg').textContent = 'This page finishes a ShiftPoint sign-in. Start from the app.';
+    title.textContent = 'ShiftPoint sign-in';
+    msg.textContent = 'This page finishes a ShiftPoint sign-in. Start from the app.';
+  } else if (!isAndroid) {
+    title.textContent = "Couldn't return to the app";
+    msg.textContent = 'Sign-in worked, but this device did not hand the result to ShiftPoint SSO. Reinstall or update the app, then try again.';
   }
 </script>
 </body>
